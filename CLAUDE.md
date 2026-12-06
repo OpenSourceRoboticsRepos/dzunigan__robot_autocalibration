@@ -40,3 +40,10 @@ The README's example section is empty and no real dataset ships with the repo.
   ground truth and `[demo] RESULT: PASS|FAIL`.
 - `docker build -t osrr/dzunigan__robot_autocalibration:demo . && docker run --rm osrr/dzunigan__robot_autocalibration:demo`
 - CPU only, ~40 s.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/dzunigan__robot_autocalibration:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/dzunigan__robot_autocalibration:demo osrr/dzunigan__robot_autocalibration:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
