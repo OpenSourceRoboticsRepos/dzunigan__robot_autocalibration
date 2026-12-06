@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/evaluate.py
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic (upstream simulators simulate3d + simulate_ground)
 demo: paper's synthetic experiment (odometry + scale-ambiguous monocular camera, 6-DoF extrinsic + scale), 10 trials x noise levels 1,2,3; errors vs ground truth
 run_command: docker build --progress=plain -t osrr/dzunigan__robot_autocalibration:demo . && docker run --rm --name osrr_autocalib osrr/dzunigan__robot_autocalibration:demo
 result: partial
-result_detail: synthetic, noise 1 (10/10 trials): median t_err 0.99 cm, R_err 0.25 deg, scale err 0.3 % (x=49.2 cm, scale 1.99 = paper Table I); noise 2/3 median t_err 4.3/9.2 cm, with 1-2/10 mirrored ground-plane solutions (reviewer: partial because the paper's real-robot datasets are not released; only the synthetic experiment, which matches Table I, was reproduced)
+result_detail: "synthetic, noise 1 (10/10 trials): median t_err 0.99 cm, R_err 0.25 deg, scale err 0.3 % (x=49.2 cm, scale 1.99 = paper Table I); noise 2/3 median t_err 4.3/9.2 cm, with 1-2/10 mirrored ground-plane solutions (reviewer: partial because the paper's real-robot datasets are not released; only the synthetic experiment, which matches Table I, was reproduced)"
 fixes: none needed in code; built with apt Ceres 1.13 on Ubuntu 18.04; demo wraps upstream simulation_experiment.sh with --scale_ambiguous=2, failure handling and GT evaluation
 image_size: 581 MB
 build_minutes: 2
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
