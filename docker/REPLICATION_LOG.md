@@ -84,7 +84,8 @@ on the closed-form check above.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2019/repos/dzunigan__robot_autocalibration
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/dzunigan__robot_autocalibration.git
+cd dzunigan__robot_autocalibration
 docker build --progress=plain -t osrr/dzunigan__robot_autocalibration:demo .
 docker run --rm --name osrr_autocalib osrr/dzunigan__robot_autocalibration:demo
 # options: noise levels as args, TRIALS=N, CALIB_FLAGS="" (upstream script behaviour)
